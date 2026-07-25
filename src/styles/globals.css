@@ -1,0 +1,140 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700;800&display=swap');
+
+@theme {
+  /* === DARK MODE (default) === */
+
+  /* Primary: purple gradient accent */
+  --color-primary: #8b5cf6;
+  --color-primary-foreground: #ffffff;
+
+  /* Accent: cyan/teal */
+  --color-accent: #06d6a0;
+  --color-accent-foreground: #06060e;
+
+  /* Core dark palette */
+  --color-background: #06060e;
+  --color-foreground: #eef2ff;
+  --color-card: #111128;
+  --color-card-foreground: #eef2ff;
+  --color-popover: #111128;
+  --color-popover-foreground: #eef2ff;
+  --color-secondary: #0c0c1a;
+  --color-secondary-foreground: #a5b4c8;
+  --color-muted: #161638;
+  --color-muted-foreground: #5a6882;
+  --color-destructive: #ef4444;
+  --color-success: #22c55e;
+  --color-warning: #fbbf24;
+  --color-border: #1a1a3e;
+  --color-input: #1a1a3e;
+  --color-ring: #8b5cf6;
+
+  /* Extended dark palette */
+  --color-surface: #0c0c1a;
+  --color-card-hover: #161640;
+  --color-border-subtle: #14142e;
+  --color-purple-glow: rgba(139, 92, 246, 0.3);
+  --color-cyan-glow: rgba(6, 214, 160, 0.2);
+
+  /* Radii */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-full: 9999px;
+
+  /* Font families */
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-display: 'Space Grotesk', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace;
+}
+
+/* Portal overrides still work — they just change the accent color */
+[data-portal="owner"] {
+  --portal-primary: #8b5cf6;
+  --portal-accent: #06d6a0;
+}
+
+[data-portal="vet"] {
+  --portal-primary: #3B82F6;
+  --portal-accent: #10B981;
+}
+
+[data-portal="gig"] {
+  --portal-primary: #F97316;
+  --portal-accent: #22C55E;
+}
+
+/* === BASE STYLES === */
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--color-background);
+  color: var(--color-foreground);
+}
+
+/* Ambient background glow */
+body::before {
+  content: '';
+  position: fixed;
+  top: -200px;
+  right: -200px;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.07) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  bottom: -200px;
+  left: -100px;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(6, 214, 160, 0.05) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Display font utility */
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Gradient text utility */
+.text-gradient {
+  background: linear-gradient(135deg, #8b5cf6, #06d6a0);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glow utilities */
+.glow-purple {
+  box-shadow: 0 4px 20px rgba(139, 92, 246, 0.3);
+}
+
+.glow-cyan {
+  box-shadow: 0 4px 20px rgba(6, 214, 160, 0.2);
+}
+
+/* Card hover effect */
+.card-glow:hover {
+  border-color: rgba(139, 92, 246, 0.4);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Status dot utilities */
+.dot-done { background-color: #22c55e; box-shadow: 0 0 6px rgba(34, 197, 94, 0.4); }
+.dot-upcoming { background-color: #fbbf24; box-shadow: 0 0 6px rgba(245, 158, 11, 0.4); }
+.dot-overdue { background-color: #ef4444; box-shadow: 0 0 6px rgba(239, 68, 68, 0.4); }
+.dot-future { background-color: #5a6882; }
+
+/* Scrollbar dark styling */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #0c0c1a; }
+::-webkit-scrollbar-thumb { background: #1a1a3e; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #242450; }
