@@ -48,7 +48,7 @@ export const vetOnboardingSchema = z.object({
   street: z.string().min(1),
   city: z.string().min(1),
   state: z.string().length(2, "State must be 2 characters"),
-  zip: z.string().regex(/^\d{5}(-\d{4})?$/, "Invalid ZIP"),
+  zip: z.string().regex(/^(\d{6}|\d{5}(-\d{4})?)$/, "Enter a 6-digit PIN code (or a US ZIP)"),
   clinicPhone: z.string().min(10),
   website: z.string().url().optional().or(z.literal("")),
   clinicLogoUrl: base64Schema,

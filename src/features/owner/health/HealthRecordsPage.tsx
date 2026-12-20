@@ -9,13 +9,13 @@ export function HealthRecordsPage() {
   return (
     <div className="min-h-screen bg-[#0a0a14] text-white p-8">
       <h1 className="font-display text-3xl font-bold mb-2">Health Records</h1>
-      <p className="text-[#5a6882] mb-8">View and manage health records for all your pets</p>
+      <p className="text-[#8391ab] mb-8">View and manage health records for all your pets</p>
 
       {pets.length === 0 ? (
         <div className="rounded-2xl bg-[#111128] border border-[#1a1a3e] p-12 text-center">
           <p className="text-5xl mb-4">📋</p>
           <h3 className="text-xl font-bold mb-2">No pets registered yet</h3>
-          <p className="text-[#5a6882] mb-6">Register a pet to start tracking health records</p>
+          <p className="text-[#8391ab] mb-6">Register a pet to start tracking health records</p>
           <Link to="/owner/pets/add/pet-type" className="inline-block bg-[#8b5cf6] text-white font-bold px-6 py-3 rounded-xl">
             Register Your Pet
           </Link>
@@ -57,7 +57,7 @@ function PetHealthCard({ pet }: { pet: any }) {
         )}
         <div className="flex-1">
           <h3 className="font-display font-bold text-lg">{pet.name}</h3>
-          <p className="text-sm text-[#5a6882]">{pet.breed || pet.type} · {allRecords.length} record{allRecords.length !== 1 ? "s" : ""}</p>
+          <p className="text-sm text-[#8391ab]">{pet.breed || pet.type} · {allRecords.length} record{allRecords.length !== 1 ? "s" : ""}</p>
         </div>
         <Link to={`/owner/pets/${pet.id}/medical`} className="text-sm text-[#8b5cf6] hover:underline">
           Add Record →
@@ -65,7 +65,7 @@ function PetHealthCard({ pet }: { pet: any }) {
       </div>
 
       {allRecords.length === 0 ? (
-        <div className="p-8 text-center text-[#5a6882]">No records yet</div>
+        <div className="p-8 text-center text-[#8391ab]">No records yet</div>
       ) : (
         <div className="divide-y divide-[#1a1a3e]">
           {allRecords.slice(0, 5).map((record: any, i: number) => (
@@ -73,9 +73,9 @@ function PetHealthCard({ pet }: { pet: any }) {
               <div className={`w-2 h-2 rounded-full ${record.status === "done" || record.source === "event" ? "bg-green-500" : record.status === "overdue" ? "bg-red-500" : "bg-amber-500"}`} />
               <div className="flex-1">
                 <p className="text-sm font-medium">{record.name}</p>
-                <p className="text-xs text-[#5a6882]">{record.careType || record.eventType}</p>
+                <p className="text-xs text-[#8391ab]">{record.careType || record.eventType}</p>
               </div>
-              <p className="text-xs text-[#5a6882]">{record.date ? new Date(record.date).toLocaleDateString() : "—"}</p>
+              <p className="text-xs text-[#8391ab]">{record.date ? new Date(record.date).toLocaleDateString() : "—"}</p>
             </div>
           ))}
           {allRecords.length > 5 && (

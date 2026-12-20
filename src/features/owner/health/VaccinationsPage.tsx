@@ -9,13 +9,13 @@ export function VaccinationsPage() {
   return (
     <div className="min-h-screen bg-[#0a0a14] text-white p-8">
       <h1 className="font-display text-3xl font-bold mb-2">Vaccinations</h1>
-      <p className="text-[#5a6882] mb-8">Track vaccination schedules for all your pets</p>
+      <p className="text-[#8391ab] mb-8">Track vaccination schedules for all your pets</p>
 
       {pets.length === 0 ? (
         <div className="rounded-2xl bg-[#111128] border border-[#1a1a3e] p-12 text-center">
           <p className="text-5xl mb-4">💉</p>
           <h3 className="text-xl font-bold mb-2">No pets registered yet</h3>
-          <p className="text-[#5a6882] mb-6">Register a pet to see their vaccination schedule</p>
+          <p className="text-[#8391ab] mb-6">Register a pet to see their vaccination schedule</p>
           <Link to="/owner/pets/add/pet-type" className="inline-block bg-[#8b5cf6] text-white font-bold px-6 py-3 rounded-xl">
             Register Your Pet
           </Link>
@@ -61,17 +61,17 @@ function PetVaccinationCard({ pet }: { pet: any }) {
         )}
         <div className="flex-1">
           <h3 className="font-display font-bold text-lg">{pet.name}</h3>
-          <p className="text-sm text-[#5a6882]">{pet.breed || pet.type}</p>
+          <p className="text-sm text-[#8391ab]">{pet.breed || pet.type}</p>
         </div>
         <div className="flex gap-3 text-xs">
           <span className="bg-green-500/10 text-green-400 px-3 py-1 rounded-full font-bold">{done} done</span>
           {overdue > 0 && <span className="bg-red-500/10 text-red-400 px-3 py-1 rounded-full font-bold">{overdue} overdue</span>}
-          <span className="bg-[#1a1a3e] text-[#5a6882] px-3 py-1 rounded-full font-bold">{total} total</span>
+          <span className="bg-[#1a1a3e] text-[#8391ab] px-3 py-1 rounded-full font-bold">{total} total</span>
         </div>
       </div>
 
       {allItems.length === 0 ? (
-        <div className="p-8 text-center text-[#5a6882]">
+        <div className="p-8 text-center text-[#8391ab]">
           <p>No vaccination data yet.</p>
           <Link to={`/owner/pets/${pet.id}/health`} className="text-[#8b5cf6] text-sm mt-2 inline-block">View health timeline →</Link>
         </div>
@@ -85,11 +85,11 @@ function PetVaccinationCard({ pet }: { pet: any }) {
               </div>
               <div className="text-right">
                 {item.dateDue && (
-                  <p className={`text-xs font-medium ${item.status === "overdue" ? "text-red-400" : item.status === "done" ? "text-green-400" : "text-[#5a6882]"}`}>
+                  <p className={`text-xs font-medium ${item.status === "overdue" ? "text-red-400" : item.status === "done" ? "text-green-400" : "text-[#8391ab]"}`}>
                     {new Date(item.dateDue).toLocaleDateString()}
                   </p>
                 )}
-                <p className="text-[10px] text-[#5a6882] capitalize">{item.status}</p>
+                <p className="text-[10px] text-[#8391ab] capitalize">{item.status}</p>
               </div>
             </div>
           ))}

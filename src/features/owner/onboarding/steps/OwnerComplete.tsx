@@ -9,6 +9,11 @@ export function OwnerComplete() {
   const { data, clearData } = useOwnerOnboardingStore()
 
   const petPhoto = data.petPhoto as string | undefined
+  const born = data.dateOfBirth ? new Date(data.dateOfBirth) : null
+  const now = new Date()
+  const ageInMonths = born
+    ? (now.getFullYear() - born.getFullYear()) * 12 + now.getMonth() - born.getMonth() - (now.getDate() < born.getDate() ? 1 : 0)
+    : 0
   const PET_TYPE_LABELS: Record<string, string> = {
     dog: "🐕 Dog",
     cat: "🐈 Cat",
@@ -67,7 +72,7 @@ export function OwnerComplete() {
                   {PET_TYPE_LABELS[data.petType as string] || data.customType}
                 </p>
                 <p className="text-xs text-muted-foreground">
-                  Age: {Number(data.ageYears) || 0} years, {Number(data.ageMonths) || 0} months
+                  Age: {Math.floor(ageInMonths / 12)} years, {ageInMonths % 12} months
                 </p>
                 {data.temperament && (
                   <p className="text-xs text-muted-foreground">

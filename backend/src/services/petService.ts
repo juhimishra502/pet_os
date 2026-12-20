@@ -51,11 +51,15 @@ export async function getPetsByOwner(ownerId: string) {
   return pets.map(sanitizePet);
 }
 
-export async function getPetById(id: string) {
+export async function getPetById(id: string, ownerId: string) {
   const pet = await prisma.pet.findUnique({ where: { id } });
 
   if (!pet) {
     throw new AppError(404, "Pet not found");
+  }
+
+  if (pet.ownerId !== ownerId) {
+    throw new AppError(403, "Not your pet");
   }
 
   return sanitizePet(pet);

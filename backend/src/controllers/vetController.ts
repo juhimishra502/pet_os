@@ -13,10 +13,15 @@ export async function onboard(req: Request, res: Response, next: NextFunction) {
   }
 }
 
+// Search and profile pages are open to anyone, so licence details and personal contacts stay out.
+function toPublicVet({ licenseNumber, licenseDocUrl, user, ...vet }: Awaited<ReturnType<typeof vetService.getById>>) {
+  return { ...vet, user: { id: user.id, name: user.name } };
+}
+
 export async function search(req: Request, res: Response, next: NextFunction) {
   try {
     const result = await vetService.search(req.query as unknown as VetSearchQuery);
-    res.status(200).json({ success: true, data: result });
+    res.status(200).json({ success: true, data: { ...result, vets: result.vets.map(toPublicVet) } });
   } catch (error) {
     next(error);
   }
@@ -25,7 +30,7 @@ export async function search(req: Request, res: Response, next: NextFunction) {
 export async function getById(req: Request, res: Response, next: NextFunction) {
   try {
     const result = await vetService.getById(req.params.id as string);
-    res.status(200).json({ success: true, data: result });
+    res.status(200).json({ success: true, data: toPublicVet(result) });
   } catch (error) {
     next(error);
   }

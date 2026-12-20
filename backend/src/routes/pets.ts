@@ -6,7 +6,6 @@ import {
   createPetSchema,
   updatePetSchema,
   petIdParamSchema,
-  petQuerySchema,
 } from "../schemas/petSchemas";
 
 const router = Router();
@@ -14,7 +13,7 @@ const router = Router();
 router.use(authMiddleware as any);
 
 router.post("/", validate({ body: createPetSchema }), petController.create);
-router.get("/", validate({ query: petQuerySchema }), petController.list);
+router.get("/", petController.list);
 router.get("/:id", validate({ params: petIdParamSchema }), petController.getById);
 router.put(
   "/:id",

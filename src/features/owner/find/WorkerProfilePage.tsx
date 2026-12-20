@@ -20,7 +20,7 @@ export function WorkerProfilePage() {
           <h1 className="text-2xl font-bold text-foreground">{worker.firstName}</h1>
           <p className="text-sm text-muted-foreground">Coverage ZIP: {worker.coverageZip}</p>
         </div>
-        <Link to={`/owner/bookings/new?provider=${worker.id}&type=gig`}>
+        <Link to={`/owner/bookings/new?provider=${worker.userId}&type=gig`}>
           <Button>Book Service</Button>
         </Link>
       </div>

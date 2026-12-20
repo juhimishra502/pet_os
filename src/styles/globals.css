@@ -22,7 +22,7 @@
   --color-secondary: #0c0c1a;
   --color-secondary-foreground: #a5b4c8;
   --color-muted: #161638;
-  --color-muted-foreground: #5a6882;
+  --color-muted-foreground: #8391ab;
   --color-destructive: #ef4444;
   --color-success: #22c55e;
   --color-warning: #fbbf24;
@@ -131,7 +131,7 @@ body::after {
 .dot-done { background-color: #22c55e; box-shadow: 0 0 6px rgba(34, 197, 94, 0.4); }
 .dot-upcoming { background-color: #fbbf24; box-shadow: 0 0 6px rgba(245, 158, 11, 0.4); }
 .dot-overdue { background-color: #ef4444; box-shadow: 0 0 6px rgba(239, 68, 68, 0.4); }
-.dot-future { background-color: #5a6882; }
+.dot-future { background-color: #8391ab; }
 
 /* Scrollbar dark styling */
 ::-webkit-scrollbar { width: 6px; height: 6px; }

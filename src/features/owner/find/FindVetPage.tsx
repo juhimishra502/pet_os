@@ -38,6 +38,8 @@ export function FindVetPage() {
 
       {isLoading ? (
         <div>Loading...</div>
+      ) : vets.length === 0 ? (
+        <p className="text-sm text-muted-foreground">No vets match yet. Try another city or specialization.</p>
       ) : (
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {vets.map((vet: any) => (

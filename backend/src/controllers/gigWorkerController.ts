@@ -13,10 +13,15 @@ export async function onboard(req: Request, res: Response, next: NextFunction) {
   }
 }
 
+// Search and profile pages are open to anyone, so personal contacts and consent records stay out.
+function toPublicWorker({ user, backgroundCheckConsent, ...worker }: Awaited<ReturnType<typeof gigWorkerService.getById>>) {
+  return { ...worker, user: { id: user.id, name: user.name } };
+}
+
 export async function search(req: Request, res: Response, next: NextFunction) {
   try {
     const result = await gigWorkerService.search(req.query as unknown as GigSearchQuery);
-    res.status(200).json({ success: true, data: result });
+    res.status(200).json({ success: true, data: { ...result, workers: result.workers.map(toPublicWorker) } });
   } catch (error) {
     next(error);
   }
@@ -25,7 +30,7 @@ export async function search(req: Request, res: Response, next: NextFunction) {
 export async function getById(req: Request, res: Response, next: NextFunction) {
   try {
     const result = await gigWorkerService.getById(req.params.id as string);
-    res.status(200).json({ success: true, data: result });
+    res.status(200).json({ success: true, data: toPublicWorker(result) });
   } catch (error) {
     next(error);
   }

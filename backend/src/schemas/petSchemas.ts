@@ -32,10 +32,6 @@ export const petIdParamSchema = z.object({
   id: z.string().uuid("Invalid pet ID"),
 });
 
-export const petQuerySchema = z.object({
-  ownerId: z.string().uuid().optional(),
-});
-
 export const ownerOnboardingSchema = z
   .object({
     petName: z.string().min(1, "Pet name is required"),

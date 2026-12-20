@@ -27,7 +27,7 @@ export const vetClinicSchema = z.object({
   street: z.string().min(1, "Street address is required"),
   city: z.string().min(1, "City is required"),
   state: z.string().min(2, "State is required").max(2),
-  zip: z.string().regex(/^\d{5}(-\d{4})?$/, "Invalid ZIP code format"),
+  zip: z.string().regex(/^(\d{6}|\d{5}(-\d{4})?)$/, "Enter a 6-digit PIN code (or a US ZIP)"),
   clinicPhone: z.string().min(10, "Phone number must be at least 10 digits"),
   website: z.string().url("Invalid URL").optional().or(z.literal("")),
   clinicLogoUrl: z.string().optional(),
