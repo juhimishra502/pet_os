@@ -31,7 +31,7 @@ export function OwnerDashboard() {
   const { data: pets = [], isLoading } = usePets();
   const firstPet = pets[0];
 
-  const { data: appointmentData } = useAppointments();
+  const { data: appointmentData, isLoading: apptLoading, isError: apptError } = useAppointments({ upcoming: true });
   const upcoming = (appointmentData?.appointments ?? []).filter(
     (a: any) => new Date(a.scheduledAt).getTime() > Date.now() && !["cancelled", "completed"].includes(a.status)
   );
@@ -44,6 +44,8 @@ export function OwnerDashboard() {
   });
   const records: any[] = recordQueries.flatMap((q) => q.data ?? []);
   const care = summarizeCare(records);
+  // Say so while loading or after a failure, instead of showing zeros as if they were facts.
+  const careState = recordQueries.some((q) => q.isLoading) ? "loading" : recordQueries.some((q) => q.isError) ? "error" : "ok";
   const carePercent = care.total > 0 ? Math.round((care.done / care.total) * 100) : 0;
   const timeline = records
     .filter((r) => r.dateDue)
@@ -75,7 +77,7 @@ export function OwnerDashboard() {
             </h1>
             <p className="mt-2 text-gray-400">
               {pets.length > 0
-                ? `You have ${pets.length} pet${pets.length > 1 ? "s" : ""} registered. ${care.done} of ${care.total} care items done.`
+                ? `You have ${pets.length} pet${pets.length > 1 ? "s" : ""} registered. ${careState === "ok" ? `${care.done} of ${care.total} care items done.` : careState === "loading" ? "Loading care items…" : "Care items could not be loaded."}`
                 : "Register your first pet to get started."}
             </p>
             {pets.length === 0 && (
@@ -89,7 +91,7 @@ export function OwnerDashboard() {
               <div className="rounded-2xl bg-[#111128]/80 border border-[#1a1a3e] backdrop-blur p-4 flex items-center gap-4">
                 <img src={firstPet.photoUrl || "/images/hero/dog-hero.jpg"} alt={firstPet.name} className="h-16 w-16 rounded-full border-2 border-[#8b5cf6] object-cover" />
                 <div>
-                  <p className="text-xs text-gray-500">ACTIVE PET</p>
+                  <p className="text-xs text-gray-400">ACTIVE PET</p>
                   <h3 className="font-display font-bold">{firstPet.name}</h3>
                   <p className="text-xs text-gray-400">{firstPet.breed || firstPet.type}</p>
                 </div>
@@ -104,7 +106,7 @@ export function OwnerDashboard() {
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="font-display text-2xl font-bold">My Pets</h2>
-            <Link to="/owner/pets" className="text-sm text-[#a78bfa] hover:text-[#7c3aed]">
+            <Link to="/owner/pets" className="text-sm text-[#a78bfa] hover:text-[#c4b5fd]">
               View All →
             </Link>
           </div>
@@ -131,7 +133,7 @@ export function OwnerDashboard() {
                     </div>
 
                     {/* Breed */}
-                    <p className="text-xs text-gray-500 mb-3">{pet.breed || pet.type}</p>
+                    <p className="text-xs text-gray-400 mb-3">{pet.breed || pet.type}</p>
 
                     {/* PID code */}
                     <p className="font-mono text-xs bg-[#0a0a14] text-gray-400 rounded px-2 py-1">
@@ -164,7 +166,7 @@ export function OwnerDashboard() {
               <p className="text-2xl mb-2">{stat.icon}</p>
               <p className="text-gray-400 text-sm mb-1">{stat.label}</p>
               <p className="font-display text-2xl font-bold text-white">{stat.value}</p>
-              {stat.detail && <p className="text-xs text-gray-500 mt-1">{stat.detail}</p>}
+              {stat.detail && <p className="text-xs text-gray-400 mt-1">{stat.detail}</p>}
             </div>
           ))}
         </div>
@@ -176,7 +178,7 @@ export function OwnerDashboard() {
             <h3 className="font-display text-lg font-bold mb-5">Health Timeline</h3>
 
             <div className="space-y-4">
-              {timeline.length === 0 && <p className="text-sm text-gray-400">No care items yet.</p>}
+              {timeline.length === 0 && <p className="text-sm text-gray-400">{careState === "ok" ? "No care items yet." : careState === "loading" ? "Loading…" : "Care items could not be loaded. Try refreshing."}</p>}
               {timeline.map((record) => {
                 const item = {
                   name: record.name,
@@ -197,7 +199,7 @@ export function OwnerDashboard() {
             </div>
 
             {firstPet && (
-              <Link to={`/owner/pets/${firstPet.id}/health`} className="mt-5 inline-block text-sm text-[#a78bfa] hover:text-[#7c3aed]">
+              <Link to={`/owner/pets/${firstPet.id}/health`} className="mt-5 inline-block text-sm text-[#a78bfa] hover:text-[#c4b5fd]">
                 View Full Timeline →
               </Link>
             )}
@@ -244,15 +246,17 @@ export function OwnerDashboard() {
           <div className="rounded-2xl bg-[#111128] border border-[#1a1a3e] p-5">
             <div className="flex items-center justify-between mb-5">
               <h3 className="font-display text-lg font-bold">Appointments</h3>
-              <Link to="/owner/appointments" className="text-xs text-[#a78bfa] hover:text-[#7c3aed]">
+              <Link to="/owner/appointments" className="text-xs text-[#a78bfa] hover:text-[#c4b5fd]">
                 View All ›
               </Link>
             </div>
 
             <div className="space-y-3 mb-5">
-              {upcoming.length === 0 && (
+              {apptLoading && <p className="text-sm text-gray-400">Loading…</p>}
+              {apptError && <p className="text-sm text-gray-400">Appointments could not be loaded. Try refreshing.</p>}
+              {!apptLoading && !apptError && upcoming.length === 0 && (
                 <p className="text-sm text-gray-400">
-                  No upcoming appointments. <Link to="/owner/find-vet" className="text-[#a78bfa] hover:text-[#7c3aed]">Find a vet</Link>
+                  No upcoming appointments. <Link to="/owner/find-vet" className="text-[#a78bfa] underline underline-offset-2 hover:text-[#c4b5fd]">Find a vet</Link>
                 </p>
               )}
               {upcoming.slice(0, 2).map((apt: any) => (

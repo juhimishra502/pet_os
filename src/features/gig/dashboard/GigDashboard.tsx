@@ -14,7 +14,7 @@ export function GigDashboard() {
     <div className="space-y-6 p-6">
       <div>
         <h1 className="text-2xl font-bold text-foreground">{profile.firstName}</h1>
-        <p className="text-sm text-muted-foreground">Coverage ZIP: {profile.coverageZip}</p>
+        <p className="text-sm text-muted-foreground">Coverage PIN: {profile.coverageZip}</p>
       </div>
       <div className="grid gap-4 md:grid-cols-3">
         <Card className="p-4"><p className="text-sm text-muted-foreground">Total earnings</p><p className="mt-2 text-2xl font-bold text-foreground">${earnings?.total ?? 0}</p></Card>

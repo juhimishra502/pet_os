@@ -71,8 +71,8 @@ export function GigAvailability() {
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-2">
-            <label htmlFor="coverageZip" className="text-sm font-medium text-foreground">Coverage ZIP</label>
-            <Input id="coverageZip" placeholder="94110" {...form.register("coverageZip")} />
+            <label htmlFor="coverageZip" className="text-sm font-medium text-foreground">Coverage PIN code</label>
+            <Input id="coverageZip" placeholder="560001" {...form.register("coverageZip")} />
             {form.formState.errors.coverageZip && <p className="text-xs text-destructive">{form.formState.errors.coverageZip.message}</p>}
           </div>
           <div className="space-y-2">

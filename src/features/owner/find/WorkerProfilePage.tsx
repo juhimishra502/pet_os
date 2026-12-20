@@ -18,7 +18,7 @@ export function WorkerProfilePage() {
       <div className="flex items-start justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-foreground">{worker.firstName}</h1>
-          <p className="text-sm text-muted-foreground">Coverage ZIP: {worker.coverageZip}</p>
+          <p className="text-sm text-muted-foreground">Coverage PIN: {worker.coverageZip}</p>
         </div>
         <Link to={`/owner/bookings/new?provider=${worker.userId}&type=gig`}>
           <Button>Book Service</Button>

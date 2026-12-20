@@ -20,11 +20,11 @@ export function FindWorkerPage() {
         <p className="text-sm text-muted-foreground">Search sitters, walkers, and groomers.</p>
       </div>
       <div className="grid gap-3 md:grid-cols-2">
-        <select className="rounded-md border px-3 py-2" value={serviceType} onChange={(e) => setServiceType(e.target.value)}>
+        <select aria-label="Service" className="rounded-md border px-3 py-2" value={serviceType} onChange={(e) => setServiceType(e.target.value)}>
           <option value="">All services</option>
           {SERVICE_TYPES.map((service) => <option key={service} value={service}>{service}</option>)}
         </select>
-        <Input placeholder="PIN code" value={zip} onChange={(e) => setZip(e.target.value)} />
+        <Input aria-label="PIN code" placeholder="PIN code" value={zip} onChange={(e) => setZip(e.target.value)} />
       </div>
       {isLoading ? <div>Loading...</div> : workers.length === 0 ? (
         <p className="text-sm text-muted-foreground">No pet buddies match yet. Try another service or PIN code.</p>

@@ -271,19 +271,16 @@ export async function getByUserId(userId: string) {
 }
 
 export async function getAvailableJobs(userId: string) {
-  const profile = await prisma.gigWorkerProfile.findUnique({
-    where: { userId },
-    include: { services: true },
-  });
+  const profile = await prisma.gigWorkerProfile.findUnique({ where: { userId } });
   if (!profile) throw new AppError(404, "Gig worker profile not found");
 
-  const serviceTypes = profile.services.map((s) => s.type);
-
+  // A worker's jobs are the pending bookings made with them. Filtering by service type hid
+  // bookings from the app (it sends "service"), and other workers' customers must never show.
   const jobs = await prisma.appointment.findMany({
     where: {
       providerType: "gig",
+      providerId: userId,
       status: "pending",
-      serviceType: { in: serviceTypes },
     },
     include: {
       pet: { select: { id: true, name: true, type: true, breed: true } },

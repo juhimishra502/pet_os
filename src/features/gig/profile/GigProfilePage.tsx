@@ -16,7 +16,7 @@ export function GigProfilePage() {
       <Card className="space-y-4 p-6">
         <div>
           <p className="font-semibold text-foreground">{profile.firstName}</p>
-          <p className="text-sm text-muted-foreground">Coverage ZIP: {profile.coverageZip}</p>
+          <p className="text-sm text-muted-foreground">Coverage PIN: {profile.coverageZip}</p>
         </div>
         <div className="flex flex-wrap gap-2">
           {profile.services?.map((service: any) => <Badge key={service.type}>{service.type}: ₹{service.hourlyRate}/hr</Badge>)}

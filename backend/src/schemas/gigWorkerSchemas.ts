@@ -35,7 +35,7 @@ export const gigOnboardingSchema = z.object({
   timePreferences: z
     .array(timePreferenceSchema)
     .min(1, "Select at least one time preference"),
-  coverageZip: z.string().regex(/^(\d{6}|\d{5}(-\d{4})?)$/, "Enter a 6-digit PIN code (or a US ZIP)"),
+  coverageZip: z.string().regex(/^([1-9]\d{5}|\d{5}(-\d{4})?)$/, "Enter a 6-digit PIN code (or a US ZIP)"),
   coverageRadiusMiles: z.number().int().positive("Radius must be positive"),
   bio: z.string().max(200, "Bio must be 200 characters or less"),
   hasPets: z.boolean(),

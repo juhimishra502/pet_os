@@ -93,6 +93,7 @@ export async function getFiltered(userId: string, query: AppointmentQuery) {
     ...(query.status ? { status: toDbStatus(query.status) } : {}),
     ...(query.ownerId ? { ownerId: query.ownerId } : {}),
     ...(query.providerId ? { providerId: query.providerId } : {}),
+    ...(query.upcoming ? { scheduledAt: { gte: new Date() } } : {}),
   };
 
   const [appointments, total] = await Promise.all([
