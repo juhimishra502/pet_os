@@ -53,7 +53,7 @@ export function BottomNav({ navItems }: BottomNavProps) {
                 cn(
                   "flex flex-1 flex-col items-center justify-center gap-1 px-2 py-3 transition-colors",
                   navLinkIsActive
-                    ? "text-primary"
+                    ? "text-primary-bright"
                     : "text-muted-foreground hover:text-foreground"
                 )
               }

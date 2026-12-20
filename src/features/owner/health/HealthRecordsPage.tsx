@@ -16,7 +16,7 @@ export function HealthRecordsPage() {
           <p className="text-5xl mb-4">📋</p>
           <h3 className="text-xl font-bold mb-2">No pets registered yet</h3>
           <p className="text-[#8391ab] mb-6">Register a pet to start tracking health records</p>
-          <Link to="/owner/pets/add/pet-type" className="inline-block bg-[#8b5cf6] text-white font-bold px-6 py-3 rounded-xl">
+          <Link to="/owner/pets/add/pet-type" className="inline-block bg-[#7c3aed] text-white font-bold px-6 py-3 rounded-xl">
             Register Your Pet
           </Link>
         </div>
@@ -59,7 +59,7 @@ function PetHealthCard({ pet }: { pet: any }) {
           <h3 className="font-display font-bold text-lg">{pet.name}</h3>
           <p className="text-sm text-[#8391ab]">{pet.breed || pet.type} · {allRecords.length} record{allRecords.length !== 1 ? "s" : ""}</p>
         </div>
-        <Link to={`/owner/pets/${pet.id}/medical`} className="text-sm text-[#8b5cf6] hover:underline">
+        <Link to={`/owner/pets/${pet.id}/medical`} className="text-sm text-[#a78bfa] hover:underline">
           Add Record →
         </Link>
       </div>
@@ -79,7 +79,7 @@ function PetHealthCard({ pet }: { pet: any }) {
             </div>
           ))}
           {allRecords.length > 5 && (
-            <Link to={`/owner/pets/${pet.id}/medical`} className="block px-5 py-3 text-center text-sm text-[#8b5cf6] hover:bg-[#161638]">
+            <Link to={`/owner/pets/${pet.id}/medical`} className="block px-5 py-3 text-center text-sm text-[#a78bfa] hover:bg-[#161638]">
               View all {allRecords.length} records →
             </Link>
           )}

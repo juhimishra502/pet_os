@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 const SLIDES = [
   {
     badge: "🩺 #1 Pet Health Platform",
-    badgeColor: "text-[#8b5cf6]",
+    badgeColor: "text-[#a78bfa]",
     title: <>Your Pet's Health, <span className="bg-gradient-to-r from-[#8b5cf6] to-[#06d6a0] bg-clip-text text-transparent">Simplified.</span></>,
     desc: "Track vaccinations, find trusted vets, book grooming sessions, and keep your pet's complete medical history — all in one place.",
     cta: "Get Started Free",
@@ -61,7 +61,7 @@ function HeroCarousel() {
               </p>
               <Link
                 to={s.ctaLink}
-                className="inline-block bg-[#8b5cf6] text-white font-bold px-8 py-3 rounded-2xl hover:bg-[#7c3aed] transition shadow-lg shadow-[#8b5cf6]/20 w-fit"
+                className="inline-block bg-[#7c3aed] text-white font-bold px-8 py-3 rounded-2xl hover:bg-[#6d28d9] transition shadow-lg shadow-[#8b5cf6]/20 w-fit"
               >
                 {s.cta} →
               </Link>
@@ -80,18 +80,18 @@ function HeroCarousel() {
       {/* Dots + Arrows */}
       <div className="absolute bottom-5 left-1/2 transform -translate-x-1/2 flex items-center gap-4 z-10">
         <button aria-label="Previous slide" onClick={() => setCurrent((c) => (c - 1 + SLIDES.length) % SLIDES.length)}
-          className="bg-[#111128]/80 backdrop-blur border border-[#1a1a3e] w-8 h-8 rounded-full text-white hover:bg-[#8b5cf6] text-sm transition">
+          className="bg-[#111128]/80 backdrop-blur border border-[#1a1a3e] w-8 h-8 rounded-full text-white hover:bg-[#7c3aed] text-sm transition">
           ‹
         </button>
         <div className="flex gap-2">
           {SLIDES.map((_, i) => (
             <button key={i} aria-label={`Show slide ${i + 1}`} onClick={() => setCurrent(i)} className="grid h-6 min-w-6 place-items-center">
-              <span className={`h-2 rounded-full transition-all duration-300 ${i === current ? "bg-[#8b5cf6] w-6" : "bg-[#3a3a6e] w-2"}`} />
+              <span className={`h-2 rounded-full transition-all duration-300 ${i === current ? "bg-[#7c3aed] w-6" : "bg-[#3a3a6e] w-2"}`} />
             </button>
           ))}
         </div>
         <button aria-label="Next slide" onClick={() => setCurrent((c) => (c + 1) % SLIDES.length)}
-          className="bg-[#111128]/80 backdrop-blur border border-[#1a1a3e] w-8 h-8 rounded-full text-white hover:bg-[#8b5cf6] text-sm transition">
+          className="bg-[#111128]/80 backdrop-blur border border-[#1a1a3e] w-8 h-8 rounded-full text-white hover:bg-[#7c3aed] text-sm transition">
           ›
         </button>
       </div>
@@ -182,9 +182,9 @@ export function LandingPage() {
 
           {/* Action buttons */}
           <div className="flex items-center gap-2 md:gap-6 text-sm font-semibold">
-            <button className="hidden md:block text-[#eef2ff] hover:text-[#8b5cf6]">📍 Location</button>
-            <button className="hidden md:block text-[#eef2ff] hover:text-[#8b5cf6]">❤️ Wishlist</button>
-            <button className="hidden md:block text-[#eef2ff] hover:text-[#8b5cf6]">🔔 Alerts</button>
+            <button className="hidden md:block text-[#eef2ff] hover:text-[#a78bfa]">📍 Location</button>
+            <button className="hidden md:block text-[#eef2ff] hover:text-[#a78bfa]">❤️ Wishlist</button>
+            <button className="hidden md:block text-[#eef2ff] hover:text-[#a78bfa]">🔔 Alerts</button>
             <Link
               to="/login"
               className="rounded-2xl border border-[#1a1a3e] text-[#a5b4c8] text-xs font-bold px-5 py-2 hover:border-[#8b5cf6] hover:text-white"
@@ -193,7 +193,7 @@ export function LandingPage() {
             </Link>
             <Link
               to="/onboarding/create-account"
-              className="bg-[#8b5cf6] rounded-2xl text-white text-xs font-bold px-5 py-2 hover:bg-[#7c3aed]"
+              className="bg-[#7c3aed] rounded-2xl text-white text-xs font-bold px-5 py-2 hover:bg-[#6d28d9]"
             >
               Sign Up
             </Link>
@@ -275,7 +275,7 @@ export function LandingPage() {
               Expert guidance to ensure your pet lives its best life
             </p>
           </div>
-          <div className="grid grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {healthyPets.map((item) => (
               <div
                 key={item.label}
@@ -313,7 +313,7 @@ export function LandingPage() {
               Discover the ideal companion or service for your lifestyle
             </p>
           </div>
-          <div className="grid grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {petMatches.map((item) => (
               <div
                 key={item.label}
@@ -343,7 +343,7 @@ export function LandingPage() {
       {/* Promo Cards */}
       <section className="bg-[#06060e] py-16 px-6">
         <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {/* Purple Promo */}
             <div className="bg-gradient-to-br from-[#2d1b69] to-[#4c1d95] rounded-3xl p-8 text-white">
               <h3 className="text-2xl font-bold mb-3">Premium Membership</h3>
@@ -361,7 +361,7 @@ export function LandingPage() {
               <p className="text-green-100 mb-6">
                 Join 10K+ pet lovers and earn by helping others care for pets
               </p>
-              <button className="bg-white text-green-600 font-bold px-6 py-2 rounded-2xl hover:bg-green-100">
+              <button className="bg-white text-green-700 font-bold px-6 py-2 rounded-2xl hover:bg-green-100">
                 Join Now
               </button>
             </div>
@@ -372,7 +372,7 @@ export function LandingPage() {
               <p className="text-amber-100 mb-6">
                 24/7 vet access for emergencies + instant guidance from experts
               </p>
-              <button className="bg-white text-amber-600 font-bold px-6 py-2 rounded-2xl hover:bg-amber-100">
+              <button className="bg-white text-amber-700 font-bold px-6 py-2 rounded-2xl hover:bg-amber-100">
                 Get Help
               </button>
             </div>
@@ -383,7 +383,7 @@ export function LandingPage() {
       {/* Trust Row */}
       <section className="bg-[#0c0c1a] border-t border-[#1a1a3e] py-16 px-6">
         <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-4 gap-8">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {[
               { icon: "✓", title: "Verified Vets", desc: "All professionals checked" },
               { icon: "⭐", title: "5-Star Reviews", desc: "Real pet owner feedback" },
@@ -407,7 +407,7 @@ export function LandingPage() {
       {/* Footer */}
       <footer className="bg-[#0c0c1a] border-t border-[#1a1a3e] py-12 px-6">
         <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-5 gap-8 mb-8">
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-8 mb-8">
             {/* Brand */}
             <div>
               <div className="flex items-center gap-2 mb-4">

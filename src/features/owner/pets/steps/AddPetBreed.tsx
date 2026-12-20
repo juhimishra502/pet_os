@@ -138,7 +138,7 @@ export function AddPetBreed() {
 
         <button
           onClick={() => setCustomBreed(!customBreed)}
-          className="w-full px-4 py-2 text-sm text-primary hover:underline text-left"
+          className="w-full px-4 py-2 text-sm text-primary-bright hover:underline text-left"
         >
           My breed isn&apos;t listed
         </button>

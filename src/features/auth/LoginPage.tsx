@@ -92,7 +92,7 @@ export function LoginPage() {
             </label>
             <Link
               to="#"
-              className="text-xs font-medium text-primary hover:underline"
+              className="text-xs font-medium text-primary-bright hover:underline"
             >
               Forgot password?
             </Link>
@@ -178,7 +178,7 @@ export function LoginPage() {
 
       <p className="text-center text-sm text-muted-foreground">
         Don't have an account?{" "}
-        <Link to="/onboarding/create-account" className="font-medium text-primary hover:underline">
+        <Link to="/onboarding/create-account" className="font-medium text-primary-bright hover:underline">
           Sign up
         </Link>
       </p>

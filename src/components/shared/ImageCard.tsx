@@ -70,7 +70,7 @@ const ImageCard = React.forwardRef<HTMLDivElement, ImageCardProps>(
             />
           ) : icon ? (
             <div className="flex h-full w-full items-center justify-center rounded-lg bg-primary/10">
-              <div className="flex h-16 w-16 items-center justify-center rounded-full bg-primary/20 text-primary">
+              <div className="flex h-16 w-16 items-center justify-center rounded-full bg-primary/20 text-primary-bright">
                 {icon}
               </div>
             </div>

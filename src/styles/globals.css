@@ -5,7 +5,8 @@
   /* === DARK MODE (default) === */
 
   /* Primary: purple gradient accent */
-  --color-primary: #8b5cf6;
+  --color-primary: #7c3aed;
+  --color-primary-bright: #a78bfa; /* purple for text on dark surfaces */
   --color-primary-foreground: #ffffff;
 
   /* Accent: cyan/teal */

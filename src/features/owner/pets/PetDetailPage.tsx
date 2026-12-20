@@ -133,7 +133,7 @@ export function PetDetailPage() {
               <img src={pet.photoUrl} alt={pet.name} className="h-28 w-28 rounded-full border-4 border-white object-cover shadow-md" />
             ) : (
               <div className="flex h-28 w-28 items-center justify-center rounded-full border-4 border-white bg-primary/10 shadow-md">
-                <Icon className="h-14 w-14 text-primary" />
+                <Icon className="h-14 w-14 text-primary-bright" />
               </div>
             )}
             <div className="flex-1 text-center sm:text-left sm:pt-2">

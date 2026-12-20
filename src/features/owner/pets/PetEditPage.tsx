@@ -88,7 +88,7 @@ export function PetEditPage() {
               <img src={photoPreview} alt={pet.name} className="h-28 w-28 rounded-full border-4 border-white object-cover shadow-md" />
             ) : (
               <div className="flex h-28 w-28 items-center justify-center rounded-full border-4 border-white bg-primary/10 shadow-md">
-                <Icon className="h-14 w-14 text-primary" />
+                <Icon className="h-14 w-14 text-primary-bright" />
               </div>
             )}
             <div className="mt-4">
@@ -179,11 +179,11 @@ export function PetEditPage() {
               <div className="grid grid-cols-2 gap-3">
                 <button type="button" onClick={() => form.setValue("temperament", "calm")}
                   className={cn("flex items-center gap-2 rounded-lg border-2 p-3 transition-all", temperament === "calm" ? "border-primary bg-primary/5" : "border-border hover:border-primary/50")}>
-                  <Heart className="h-5 w-5 text-primary" /><span className="text-sm font-medium">Calm & Friendly</span>
+                  <Heart className="h-5 w-5 text-primary-bright" /><span className="text-sm font-medium">Calm & Friendly</span>
                 </button>
                 <button type="button" onClick={() => form.setValue("temperament", "needs-warming-up")}
                   className={cn("flex items-center gap-2 rounded-lg border-2 p-3 transition-all", temperament === "needs-warming-up" ? "border-primary bg-primary/5" : "border-border hover:border-primary/50")}>
-                  <Shield className="h-5 w-5 text-primary" /><span className="text-sm font-medium">Needs Warming Up</span>
+                  <Shield className="h-5 w-5 text-primary-bright" /><span className="text-sm font-medium">Needs Warming Up</span>
                 </button>
               </div>
             </div>

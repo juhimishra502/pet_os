@@ -104,7 +104,7 @@ export function OwnerDashboard() {
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="font-display text-2xl font-bold">My Pets</h2>
-            <Link to="/owner/pets" className="text-sm text-[#8b5cf6] hover:text-[#7c3aed]">
+            <Link to="/owner/pets" className="text-sm text-[#a78bfa] hover:text-[#7c3aed]">
               View All →
             </Link>
           </div>
@@ -145,7 +145,7 @@ export function OwnerDashboard() {
             {/* Add New Pet */}
             <Link to="/owner/pets/add/pet-type">
               <div className="min-w-[150px] rounded-2xl border-2 border-dashed border-[#1a1a3e] bg-[#111128] p-3.5 text-center flex flex-col items-center justify-center transition-all hover:border-[#8b5cf6]/50">
-                <Plus className="h-6 w-6 text-[#8b5cf6] mb-2" />
+                <Plus className="h-6 w-6 text-[#a78bfa] mb-2" />
                 <p className="text-xs font-medium text-gray-400">Add New Pet</p>
               </div>
             </Link>
@@ -197,7 +197,7 @@ export function OwnerDashboard() {
             </div>
 
             {firstPet && (
-              <Link to={`/owner/pets/${firstPet.id}/health`} className="mt-5 inline-block text-sm text-[#8b5cf6] hover:text-[#7c3aed]">
+              <Link to={`/owner/pets/${firstPet.id}/health`} className="mt-5 inline-block text-sm text-[#a78bfa] hover:text-[#7c3aed]">
                 View Full Timeline →
               </Link>
             )}
@@ -244,7 +244,7 @@ export function OwnerDashboard() {
           <div className="rounded-2xl bg-[#111128] border border-[#1a1a3e] p-5">
             <div className="flex items-center justify-between mb-5">
               <h3 className="font-display text-lg font-bold">Appointments</h3>
-              <Link to="/owner/appointments" className="text-xs text-[#8b5cf6] hover:text-[#7c3aed]">
+              <Link to="/owner/appointments" className="text-xs text-[#a78bfa] hover:text-[#7c3aed]">
                 View All ›
               </Link>
             </div>
@@ -252,7 +252,7 @@ export function OwnerDashboard() {
             <div className="space-y-3 mb-5">
               {upcoming.length === 0 && (
                 <p className="text-sm text-gray-400">
-                  No upcoming appointments. <Link to="/owner/find-vet" className="text-[#8b5cf6] hover:text-[#7c3aed]">Find a vet</Link>
+                  No upcoming appointments. <Link to="/owner/find-vet" className="text-[#a78bfa] hover:text-[#7c3aed]">Find a vet</Link>
                 </p>
               )}
               {upcoming.slice(0, 2).map((apt: any) => (

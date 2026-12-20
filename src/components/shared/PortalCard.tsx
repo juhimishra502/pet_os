@@ -51,7 +51,7 @@ const PortalCard = React.forwardRef<HTMLAnchorElement, PortalCardProps>(
                 initial={{ x: 0 }}
                 whileHover={{ x: 4 }}
                 transition={{ type: "spring", stiffness: 300, damping: 25 }}
-                className="flex items-center gap-2 text-primary text-sm font-semibold pt-2"
+                className="flex items-center gap-2 text-primary-bright text-sm font-semibold pt-2"
               >
                 Get Started
                 <ArrowRight className="h-4 w-4" />

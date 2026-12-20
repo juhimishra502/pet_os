@@ -16,7 +16,7 @@ export function VaccinationsPage() {
           <p className="text-5xl mb-4">💉</p>
           <h3 className="text-xl font-bold mb-2">No pets registered yet</h3>
           <p className="text-[#8391ab] mb-6">Register a pet to see their vaccination schedule</p>
-          <Link to="/owner/pets/add/pet-type" className="inline-block bg-[#8b5cf6] text-white font-bold px-6 py-3 rounded-xl">
+          <Link to="/owner/pets/add/pet-type" className="inline-block bg-[#7c3aed] text-white font-bold px-6 py-3 rounded-xl">
             Register Your Pet
           </Link>
         </div>
@@ -73,7 +73,7 @@ function PetVaccinationCard({ pet }: { pet: any }) {
       {allItems.length === 0 ? (
         <div className="p-8 text-center text-[#8391ab]">
           <p>No vaccination data yet.</p>
-          <Link to={`/owner/pets/${pet.id}/health`} className="text-[#8b5cf6] text-sm mt-2 inline-block">View health timeline →</Link>
+          <Link to={`/owner/pets/${pet.id}/health`} className="text-[#a78bfa] text-sm mt-2 inline-block">View health timeline →</Link>
         </div>
       ) : (
         <div className="divide-y divide-[#1a1a3e]">
@@ -97,7 +97,7 @@ function PetVaccinationCard({ pet }: { pet: any }) {
       )}
 
       <div className="p-4 border-t border-[#1a1a3e]">
-        <Link to={`/owner/pets/${pet.id}/health`} className="block text-center text-sm text-[#8b5cf6] hover:underline">
+        <Link to={`/owner/pets/${pet.id}/health`} className="block text-center text-sm text-[#a78bfa] hover:underline">
           View full health timeline →
         </Link>
       </div>
