@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 
 const SLIDES = [
   {
-    badge: "🩺 #1 Pet Health Platform",
+    badge: "🩺 Pet Health in One Place",
     badgeColor: "text-[#a78bfa]",
     title: <>Your Pet's Health, <span className="bg-gradient-to-r from-[#8b5cf6] to-[#06d6a0] bg-clip-text text-transparent">Simplified.</span></>,
     desc: "Track vaccinations, find trusted vets, book grooming sessions, and keep your pet's complete medical history — all in one place.",
@@ -171,20 +171,8 @@ export function LandingPage() {
             <span className="text-gradient font-display font-bold text-xl">Pet OS</span>
           </Link>
 
-          {/* Search */}
-          <div className="hidden lg:block flex-1 max-w-md mx-6">
-            <input
-              type="text"
-              placeholder="Search services..."
-              className="w-full bg-[#111128] border border-[#1a1a3e] rounded-3xl px-4 py-2 text-sm text-[#eef2ff] placeholder-[#8391ab] focus:outline-none focus:border-[#8b5cf6]"
-            />
-          </div>
-
           {/* Action buttons */}
           <div className="flex items-center gap-2 md:gap-6 text-sm font-semibold">
-            <button className="hidden md:block text-[#eef2ff] hover:text-[#a78bfa]">📍 Location</button>
-            <button className="hidden md:block text-[#eef2ff] hover:text-[#a78bfa]">❤️ Wishlist</button>
-            <button className="hidden md:block text-[#eef2ff] hover:text-[#a78bfa]">🔔 Alerts</button>
             <Link
               to="/login"
               className="rounded-2xl border border-[#1a1a3e] text-[#a5b4c8] text-xs font-bold px-5 py-2 hover:border-[#8b5cf6] hover:text-white"
@@ -200,34 +188,6 @@ export function LandingPage() {
           </div>
         </div>
       </nav>
-
-      {/* Category Tabs */}
-      <div className="bg-[#0c0c1a] border-b border-[#1a1a3e] px-6 overflow-x-auto">
-        <div className="max-w-7xl mx-auto flex gap-8 py-4">
-          {[
-            "Dogs",
-            "Cats",
-            "Birds",
-            "Health Hub",
-            "Find a Vet",
-            "Pet Buddies",
-            "Vaccinations",
-            "Community",
-          ].map((cat, idx) => (
-            <Link
-              key={cat}
-              to="#"
-              className={`whitespace-nowrap pb-4 text-sm font-semibold ${
-                idx === 0
-                  ? "text-white border-b-2 border-[#8b5cf6]"
-                  : "text-[#8391ab] hover:text-white"
-              }`}
-            >
-              {cat}
-            </Link>
-          ))}
-        </div>
-      </div>
 
       {/* Hero Carousel */}
       <HeroCarousel />
@@ -258,9 +218,9 @@ export function LandingPage() {
       <section className="bg-[#06060e] py-12 px-6">
         <div className="max-w-2xl mx-auto bg-gradient-to-r from-[#1a1a3e] to-[#111128] rounded-3xl p-8 text-center border border-[#1a1a3e]">
           <h2 className="text-2xl font-bold text-[#eef2ff] mb-2">
-            🩺 Find 500+ trusted vets near you
+            🩺 Find trusted vets near you
           </h2>
-          <p className="text-[#8391ab]">Book in 2 minutes</p>
+          <p className="text-[#8391ab]">Book a visit in a few steps</p>
         </div>
       </section>
 
@@ -346,35 +306,35 @@ export function LandingPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {/* Purple Promo */}
             <div className="bg-gradient-to-br from-[#2d1b69] to-[#4c1d95] rounded-3xl p-8 text-white">
-              <h3 className="text-2xl font-bold mb-3">Premium Membership</h3>
+              <h3 className="text-2xl font-bold mb-3">Pet ID &amp; Records</h3>
               <p className="text-purple-100 mb-6">
-                Get 20% off all services + priority booking + free 24/7 support
+                Keep vaccinations, health records and vet visits in one profile.
               </p>
-              <button className="bg-white text-purple-600 font-bold px-6 py-2 rounded-2xl hover:bg-purple-100">
-                Learn More
-              </button>
+              <Link to="/onboarding/create-account" className="inline-block bg-white text-purple-600 font-bold px-6 py-2 rounded-2xl hover:bg-purple-100">
+                Register Your Pet
+              </Link>
             </div>
 
             {/* Cyan Promo */}
             <div className="bg-gradient-to-br from-[#064e3b] to-[#065f46] rounded-3xl p-8 text-white">
               <h3 className="text-2xl font-bold mb-3">Pet Buddy Network</h3>
               <p className="text-green-100 mb-6">
-                Join 10K+ pet lovers and earn by helping others care for pets
+                Earn by walking, sitting and caring for pets near you.
               </p>
-              <button className="bg-white text-green-700 font-bold px-6 py-2 rounded-2xl hover:bg-green-100">
+              <Link to="/onboarding/create-account" className="inline-block bg-white text-green-700 font-bold px-6 py-2 rounded-2xl hover:bg-green-100">
                 Join Now
-              </button>
+              </Link>
             </div>
 
             {/* Amber Promo */}
             <div className="bg-gradient-to-br from-[#78350f] to-[#92400e] rounded-3xl p-8 text-white">
-              <h3 className="text-2xl font-bold mb-3">Emergency Care</h3>
+              <h3 className="text-2xl font-bold mb-3">Find a Vet</h3>
               <p className="text-amber-100 mb-6">
-                24/7 vet access for emergencies + instant guidance from experts
+                Search vets near you, see their clinic and book a visit.
               </p>
-              <button className="bg-white text-amber-700 font-bold px-6 py-2 rounded-2xl hover:bg-amber-100">
-                Get Help
-              </button>
+              <Link to="/owner/find-vet" className="inline-block bg-white text-amber-700 font-bold px-6 py-2 rounded-2xl hover:bg-amber-100">
+                Find a Vet
+              </Link>
             </div>
           </div>
         </div>
@@ -483,28 +443,6 @@ export function LandingPage() {
                   <Link to="/api" className="hover:text-white">
                     API Docs
                   </Link>
-                </li>
-              </ul>
-            </div>
-
-            {/* Follow Us */}
-            <div>
-              <h4 className="text-[#eef2ff] font-bold mb-4">Follow Us</h4>
-              <ul className="space-y-2 text-[#8391ab] text-sm">
-                <li>
-                  <a href="#" className="hover:text-white">
-                    Twitter
-                  </a>
-                </li>
-                <li>
-                  <a href="#" className="hover:text-white">
-                    Instagram
-                  </a>
-                </li>
-                <li>
-                  <a href="#" className="hover:text-white">
-                    Facebook
-                  </a>
                 </li>
               </ul>
             </div>

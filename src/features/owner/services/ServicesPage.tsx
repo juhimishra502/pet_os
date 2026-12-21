@@ -7,7 +7,7 @@ const SERVICE_CARDS = [
   { title: "Pet Training", desc: "Obedience training, behavior modification, and puppy socialization.", image: "/images/services/training.jpg", link: "/owner/find-worker", cta: "Find Trainers" },
   { title: "Pet Sitting", desc: "Trusted pet sitters for when you're away. In-home or at the sitter's place.", image: "/images/pets/happy-dog.jpg", link: "/owner/find-worker", cta: "Find Sitters" },
   { title: "Dental Care", desc: "Professional dental cleaning, check-ups, and oral health for your pet.", image: "/images/services/dental.jpg", link: "/owner/find-vet", cta: "Book Dental" },
-  { title: "Emergency Care", desc: "24/7 emergency vet services. Immediate help when your pet needs it most.", image: "/images/services/emergency.jpg", link: "/owner/find-vet", cta: "Find Emergency Vet" },
+  { title: "Emergency Care", desc: "Find a vet quickly when your pet needs care.", image: "/images/services/emergency.jpg", link: "/owner/find-vet", cta: "Find Emergency Vet" },
   { title: "Nutrition & Diet", desc: "Customized diet plans, nutrition advice, and food recommendations.", image: "/images/pets/cat-eating.jpg", link: "/owner/find-vet", cta: "Get Diet Plan" },
 ];
 

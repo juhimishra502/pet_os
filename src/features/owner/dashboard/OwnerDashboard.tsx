@@ -318,10 +318,10 @@ export function OwnerDashboard() {
           <h3 className="font-display text-2xl font-bold mb-5">Quick Actions</h3>
           <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              { icon: "🔍", label: "Scan Pet ID", href: "#" },
-              { icon: "📋", label: "Add Health Record", href: firstPet ? `/owner/pets/${firstPet.id}/medical` : "#" },
+              { icon: "🐾", label: "Add a Pet", href: "/owner/pets/add" },
+              { icon: "📋", label: "Add Health Record", href: firstPet ? `/owner/pets/${firstPet.id}/medical` : "/owner/pets/add" },
               { icon: "📅", label: "Book Appointment", href: "/owner/appointments" },
-              { icon: "📤", label: "Share Profile", href: "#" },
+              { icon: "🩺", label: "Find a Vet", href: "/owner/find-vet" },
             ].map((action, idx) => (
               <Link key={idx} to={action.href}>
                 <div className="rounded-2xl bg-[#111128] border border-[#1a1a3e] p-5 text-center transition-all hover:border-[#8b5cf6]/50 cursor-pointer">
