@@ -88,33 +88,33 @@ export function PetEditPage() {
               <img src={photoPreview} alt={pet.name} className="h-28 w-28 rounded-full border-4 border-white object-cover shadow-md" />
             ) : (
               <div className="flex h-28 w-28 items-center justify-center rounded-full border-4 border-white bg-primary/10 shadow-md">
-                <Icon className="h-14 w-14 text-primary" />
+                <Icon className="h-14 w-14 text-primary-bright" />
               </div>
             )}
             <div className="mt-4">
-              <Button type="button" variant="outline" size="sm" className="relative overflow-hidden">
+              <label className="inline-flex cursor-pointer items-center rounded-md border border-input bg-background px-3 py-1.5 text-sm font-medium shadow-sm focus-within:ring-2 focus-within:ring-ring hover:bg-accent">
                 Change Photo
                 <input
                   type="file"
                   accept="image/*"
-                  className="absolute inset-0 cursor-pointer opacity-0"
+                  className="sr-only"
                   onChange={(e) => void handlePhotoChange(e.target.files?.[0] || null)}
                 />
-              </Button>
+              </label>
             </div>
           </div>
 
           {/* Form fields */}
           <div className="space-y-6 p-6">
             <div>
-              <label className="mb-1 block text-sm font-medium text-foreground">Name</label>
-              <Input {...form.register("name")} />
+              <label className="mb-1 block text-sm font-medium text-foreground" htmlFor="pet-name">Name</label>
+              <Input id="pet-name" {...form.register("name")} />
             </div>
 
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="mb-1 block text-sm font-medium text-foreground">Breed</label>
-                <select {...form.register("breed")} className="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm shadow-sm transition-colors placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50">
+                <label className="mb-1 block text-sm font-medium text-foreground" htmlFor="pet-breed">Breed</label>
+                <select id="pet-breed" {...form.register("breed")} className="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm shadow-sm transition-colors placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50">
                   <option value="">Select a breed</option>
                   {breeds?.map((breed) => (
                     <option key={breed.id} value={breed.name}>
@@ -141,13 +141,13 @@ export function PetEditPage() {
             </div>
 
             <div>
-              <label className="mb-1 block text-sm font-medium text-foreground">Date of Birth</label>
-              <Input type="date" {...form.register("dateOfBirth")} />
+              <label className="mb-1 block text-sm font-medium text-foreground" htmlFor="pet-dob">Date of Birth</label>
+              <Input type="date" id="pet-dob" {...form.register("dateOfBirth")} />
             </div>
 
             <div>
-              <label className="mb-1 block text-sm font-medium text-foreground">Weight</label>
-              <Input type="number" step="0.1" min={0} placeholder="kg" {...form.register("weightKg", { valueAsNumber: true })} />
+              <label className="mb-1 block text-sm font-medium text-foreground" htmlFor="pet-weight">Weight</label>
+              <Input type="number" step="0.1" min={0} placeholder="kg" id="pet-weight" {...form.register("weightKg", { valueAsNumber: true })} />
             </div>
 
             <div>
@@ -159,18 +159,18 @@ export function PetEditPage() {
             </div>
 
             <div className="flex items-center gap-3">
-              <Switch checked={form.watch("isNeutered")} onCheckedChange={(v) => form.setValue("isNeutered", v)} />
-              <label className="text-sm font-medium">Neutered / Spayed</label>
+              <Switch id="pet-neutered" aria-label="Neutered / Spayed" checked={form.watch("isNeutered")} onCheckedChange={(v) => form.setValue("isNeutered", v)} />
+              <label htmlFor="pet-neutered" className="text-sm font-medium">Neutered / Spayed</label>
             </div>
 
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="mb-1 block text-sm font-medium text-foreground">Age (years)</label>
-                <Input type="number" min={0} {...form.register("ageYears", { valueAsNumber: true })} />
+                <label className="mb-1 block text-sm font-medium text-foreground" htmlFor="pet-age-years">Age (years)</label>
+                <Input type="number" min={0} id="pet-age-years" {...form.register("ageYears", { valueAsNumber: true })} />
               </div>
               <div>
-                <label className="mb-1 block text-sm font-medium text-foreground">Age (months)</label>
-                <Input type="number" min={0} max={11} {...form.register("ageMonths", { valueAsNumber: true })} />
+                <label className="mb-1 block text-sm font-medium text-foreground" htmlFor="pet-age-months">Age (months)</label>
+                <Input type="number" min={0} max={11} id="pet-age-months" {...form.register("ageMonths", { valueAsNumber: true })} />
               </div>
             </div>
 
@@ -179,11 +179,11 @@ export function PetEditPage() {
               <div className="grid grid-cols-2 gap-3">
                 <button type="button" onClick={() => form.setValue("temperament", "calm")}
                   className={cn("flex items-center gap-2 rounded-lg border-2 p-3 transition-all", temperament === "calm" ? "border-primary bg-primary/5" : "border-border hover:border-primary/50")}>
-                  <Heart className="h-5 w-5 text-primary" /><span className="text-sm font-medium">Calm & Friendly</span>
+                  <Heart className="h-5 w-5 text-primary-bright" /><span className="text-sm font-medium">Calm & Friendly</span>
                 </button>
                 <button type="button" onClick={() => form.setValue("temperament", "needs-warming-up")}
                   className={cn("flex items-center gap-2 rounded-lg border-2 p-3 transition-all", temperament === "needs-warming-up" ? "border-primary bg-primary/5" : "border-border hover:border-primary/50")}>
-                  <Shield className="h-5 w-5 text-primary" /><span className="text-sm font-medium">Needs Warming Up</span>
+                  <Shield className="h-5 w-5 text-primary-bright" /><span className="text-sm font-medium">Needs Warming Up</span>
                 </button>
               </div>
             </div>

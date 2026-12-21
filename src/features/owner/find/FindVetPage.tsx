@@ -26,18 +26,20 @@ export function FindVetPage() {
       </div>
 
       <div className="grid gap-3 md:grid-cols-3">
-        <select className="rounded-md border px-3 py-2" value={specialization} onChange={(e) => setSpecialization(e.target.value)}>
+        <select aria-label="Specialization" className="rounded-md border px-3 py-2" value={specialization} onChange={(e) => setSpecialization(e.target.value)}>
           <option value="">All specializations</option>
           {VET_SPECIALIZATIONS.map((spec) => (
             <option key={spec.value} value={spec.value}>{spec.label}</option>
           ))}
         </select>
-        <Input placeholder="City" value={city} onChange={(e) => setCity(e.target.value)} />
-        <Input placeholder="State" value={state} onChange={(e) => setState(e.target.value)} />
+        <Input aria-label="City" placeholder="City" value={city} onChange={(e) => setCity(e.target.value)} />
+        <Input aria-label="State" placeholder="State" value={state} onChange={(e) => setState(e.target.value)} />
       </div>
 
       {isLoading ? (
         <div>Loading...</div>
+      ) : vets.length === 0 ? (
+        <p className="text-sm text-muted-foreground">No vets match yet. Try another city or specialization.</p>
       ) : (
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {vets.map((vet: any) => (

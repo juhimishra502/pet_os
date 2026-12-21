@@ -20,7 +20,7 @@ export function VetProfilePage() {
           <h1 className="text-2xl font-bold text-foreground">{vet.useDrPrefix ? "Dr. " : ""}{vet.user?.name}</h1>
           <p className="text-sm text-muted-foreground">{vet.clinics?.[0]?.name}</p>
         </div>
-        <Link to={`/owner/bookings/new?provider=${vet.id}&type=vet`}>
+        <Link to={`/owner/bookings/new?provider=${vet.userId}&type=vet`}>
           <Button>Book Appointment</Button>
         </Link>
       </div>

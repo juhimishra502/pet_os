@@ -29,7 +29,11 @@ export async function getTimeline(req: Request, res: Response, next: NextFunctio
 
 export async function getRecords(req: Request, res: Response, next: NextFunction) {
   try {
-    const result = await healthService.getHealthRecords(req.params.petId as string);
+    const authReq = req as AuthenticatedRequest;
+    const result = await healthService.getHealthRecords(
+      req.params.petId as string,
+      authReq.user.userId
+    );
     res.status(200).json({ success: true, data: result });
   } catch (error) {
     next(error);

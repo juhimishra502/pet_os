@@ -1,12 +1,22 @@
 import { Link } from "react-router-dom";
+import { useQueries } from "@tanstack/react-query";
 import { Plus } from "lucide-react";
 import { usePets } from "@/hooks/usePets";
-import { Badge } from "@/components/ui/badge";
+import { useAppointments } from "@/hooks/useAppointments";
+import { apiFetch } from "@/lib/api";
 
-function getHealthScore(petId: string): number {
-  let hash = 0;
-  for (let i = 0; i < petId.length; i++) hash = ((hash << 5) - hash) + petId.charCodeAt(i);
-  return 86 + Math.abs(hash) % 9;
+const DAY = 24 * 60 * 60 * 1000;
+
+/** Care items recorded for a pet, split by what the owner still has to do. */
+function summarizeCare(records: any[]) {
+  const now = Date.now();
+  const open = records.filter((r) => r.status !== "done" && r.dateDue);
+  return {
+    total: records.length,
+    done: records.filter((r) => r.status === "done").length,
+    overdue: open.filter((r) => new Date(r.dateDue).getTime() < now).length,
+    dueSoon: open.filter((r) => { const t = new Date(r.dateDue).getTime(); return t >= now && t < now + 30 * DAY; }).length,
+  };
 }
 
 const PET_EMOJI: Record<string, string> = { dog: "🐕", cat: "🐈", bird: "🦜", hamster: "🐹", other: "🐾" };
@@ -21,9 +31,26 @@ export function OwnerDashboard() {
   const { data: pets = [], isLoading } = usePets();
   const firstPet = pets[0];
 
-  const avgScore = pets.length > 0
-    ? Math.round(pets.reduce((sum: number, p: any) => sum + getHealthScore(p.id), 0) / pets.length)
-    : 0;
+  const { data: appointmentData, isLoading: apptLoading, isError: apptError } = useAppointments({ upcoming: true });
+  const upcoming = (appointmentData?.appointments ?? []).filter(
+    (a: any) => new Date(a.scheduledAt).getTime() > Date.now() && !["cancelled", "completed"].includes(a.status)
+  );
+
+  const recordQueries = useQueries({
+    queries: pets.map((pet: any) => ({
+      queryKey: ["pets", pet.id, "health-records"],
+      queryFn: () => apiFetch<any[]>(`/pets/${pet.id}/health-records`),
+    })),
+  });
+  const records: any[] = recordQueries.flatMap((q) => q.data ?? []);
+  const care = summarizeCare(records);
+  // Say so while loading or after a failure, instead of showing zeros as if they were facts.
+  const careState = recordQueries.some((q) => q.isLoading) ? "loading" : recordQueries.some((q) => q.isError) ? "error" : "ok";
+  const carePercent = care.total > 0 ? Math.round((care.done / care.total) * 100) : 0;
+  const timeline = records
+    .filter((r) => r.dateDue)
+    .sort((a, b) => Math.abs(new Date(a.dateDue).getTime() - Date.now()) - Math.abs(new Date(b.dateDue).getTime() - Date.now()))
+    .slice(0, 4);
 
   if (isLoading) {
     return (
@@ -50,7 +77,7 @@ export function OwnerDashboard() {
             </h1>
             <p className="mt-2 text-gray-400">
               {pets.length > 0
-                ? `You have ${pets.length} pet${pets.length > 1 ? "s" : ""} registered. Average health score: ${avgScore}%`
+                ? `You have ${pets.length} pet${pets.length > 1 ? "s" : ""} registered. ${careState === "ok" ? `${care.done} of ${care.total} care items done.` : careState === "loading" ? "Loading care items…" : "Care items could not be loaded."}`
                 : "Register your first pet to get started."}
             </p>
             {pets.length === 0 && (
@@ -64,10 +91,9 @@ export function OwnerDashboard() {
               <div className="rounded-2xl bg-[#111128]/80 border border-[#1a1a3e] backdrop-blur p-4 flex items-center gap-4">
                 <img src={firstPet.photoUrl || "/images/hero/dog-hero.jpg"} alt={firstPet.name} className="h-16 w-16 rounded-full border-2 border-[#8b5cf6] object-cover" />
                 <div>
-                  <p className="text-xs text-gray-500">ACTIVE PET</p>
+                  <p className="text-xs text-gray-400">ACTIVE PET</p>
                   <h3 className="font-display font-bold">{firstPet.name}</h3>
                   <p className="text-xs text-gray-400">{firstPet.breed || firstPet.type}</p>
-                  <Badge variant="outline" className="mt-1 bg-green-500/10 border-green-500/30 text-green-400 text-[10px]">✓ Healthy</Badge>
                 </div>
               </div>
             </div>
@@ -80,23 +106,16 @@ export function OwnerDashboard() {
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="font-display text-2xl font-bold">My Pets</h2>
-            <Link to="/owner/pets" className="text-sm text-[#8b5cf6] hover:text-[#7c3aed]">
+            <Link to="/owner/pets" className="text-sm text-[#a78bfa] hover:text-[#c4b5fd]">
               View All →
             </Link>
           </div>
 
           <div className="flex gap-3.5 overflow-x-auto pb-2">
             {pets.map((pet: any) => {
-              const score = getHealthScore(pet.id);
-              const isHealthy = score >= 90;
               return (
                 <Link key={pet.id} to={`/owner/pets/${pet.id}`}>
                   <div className="relative min-w-[150px] rounded-2xl bg-[#111128] border border-[#1a1a3e] p-3.5 text-center transition-all hover:border-[#8b5cf6]/50">
-                    {/* Health badge */}
-                    <div className={`absolute top-2 right-2 rounded-full ${isHealthy ? "bg-green-500/20 text-green-400" : "bg-amber-500/20 text-amber-400"} px-2 py-1 text-xs font-medium`}>
-                      ❤️ {score}%
-                    </div>
-
                     {/* Pet photo */}
                     <div className="mb-3 flex justify-center">
                       {pet.photoUrl ? (
@@ -114,7 +133,7 @@ export function OwnerDashboard() {
                     </div>
 
                     {/* Breed */}
-                    <p className="text-xs text-gray-500 mb-3">{pet.breed || pet.type}</p>
+                    <p className="text-xs text-gray-400 mb-3">{pet.breed || pet.type}</p>
 
                     {/* PID code */}
                     <p className="font-mono text-xs bg-[#0a0a14] text-gray-400 rounded px-2 py-1">
@@ -128,7 +147,7 @@ export function OwnerDashboard() {
             {/* Add New Pet */}
             <Link to="/owner/pets/add/pet-type">
               <div className="min-w-[150px] rounded-2xl border-2 border-dashed border-[#1a1a3e] bg-[#111128] p-3.5 text-center flex flex-col items-center justify-center transition-all hover:border-[#8b5cf6]/50">
-                <Plus className="h-6 w-6 text-[#8b5cf6] mb-2" />
+                <Plus className="h-6 w-6 text-[#a78bfa] mb-2" />
                 <p className="text-xs font-medium text-gray-400">Add New Pet</p>
               </div>
             </Link>
@@ -139,15 +158,15 @@ export function OwnerDashboard() {
         <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
           {[
             { icon: "🐾", label: "Total Pets", value: `${pets.length}` },
-            { icon: "❤️", label: "Health Score", value: `${avgScore}%`, color: "text-green-400" },
-            { icon: "📅", label: "Appointments", value: "2", detail: "Upcoming" },
-            { icon: "🔔", label: "Reminders", value: "5", detail: "Pending" },
+            { icon: "💉", label: "Care Items Done", value: `${care.done}/${care.total}` },
+            { icon: "📅", label: "Appointments", value: `${upcoming.length}`, detail: "Upcoming" },
+            { icon: "🔔", label: "Overdue Care", value: `${care.overdue}`, detail: "Past due date" },
           ].map((stat, idx) => (
             <div key={idx} className="rounded-2xl bg-[#111128] border border-[#1a1a3e] p-4.5">
               <p className="text-2xl mb-2">{stat.icon}</p>
               <p className="text-gray-400 text-sm mb-1">{stat.label}</p>
-              <p className={`font-display text-2xl font-bold ${stat.color || "text-white"}`}>{stat.value}</p>
-              {stat.detail && <p className="text-xs text-gray-500 mt-1">{stat.detail}</p>}
+              <p className="font-display text-2xl font-bold text-white">{stat.value}</p>
+              {stat.detail && <p className="text-xs text-gray-400 mt-1">{stat.detail}</p>}
             </div>
           ))}
         </div>
@@ -159,36 +178,36 @@ export function OwnerDashboard() {
             <h3 className="font-display text-lg font-bold mb-5">Health Timeline</h3>
 
             <div className="space-y-4">
-              {[
-                { name: "Rabies Vaccination", status: "done" },
-                { name: "Vet Visit", status: "done" },
-                { name: "Deworming", status: "done" },
-                { name: "Next Check-up", status: "upcoming" },
-              ].map((item, idx) => {
+              {timeline.length === 0 && <p className="text-sm text-gray-400">{careState === "ok" ? "No care items yet." : careState === "loading" ? "Loading…" : "Care items could not be loaded. Try refreshing."}</p>}
+              {timeline.map((record) => {
+                const item = {
+                  name: record.name,
+                  status: record.status === "done" ? "done" : new Date(record.dateDue).getTime() < Date.now() ? "overdue" : "upcoming",
+                };
                 const colors = {
                   done: "bg-green-500",
                   overdue: "bg-red-500",
                   upcoming: "bg-amber-500",
                 };
                 return (
-                  <div key={idx} className="flex gap-3">
+                  <div key={record.id} className="flex gap-3">
                     <div className={`h-2 w-2 rounded-full ${colors[item.status as keyof typeof colors]} mt-2 flex-shrink-0`}></div>
-                    <p className="text-sm text-gray-300">{item.name}</p>
+                    <p className="text-sm text-gray-300">{item.name} <span className="text-gray-400">({item.status})</span></p>
                   </div>
                 );
               })}
             </div>
 
             {firstPet && (
-              <Link to={`/owner/pets/${firstPet.id}/health`} className="mt-5 inline-block text-sm text-[#8b5cf6] hover:text-[#7c3aed]">
+              <Link to={`/owner/pets/${firstPet.id}/health`} className="mt-5 inline-block text-sm text-[#a78bfa] hover:text-[#c4b5fd]">
                 View Full Timeline →
               </Link>
             )}
           </div>
 
-          {/* Column 2: Pet Health Score */}
+          {/* Column 2: Care progress */}
           <div className="rounded-2xl bg-[#111128] border border-[#1a1a3e] p-5">
-            <h3 className="font-display text-lg font-bold mb-5">Pet Health Score</h3>
+            <h3 className="font-display text-lg font-bold mb-5">Care Progress</h3>
 
             <div className="flex flex-col items-center mb-6">
               {/* Donut Chart */}
@@ -196,12 +215,12 @@ export function OwnerDashboard() {
                 <div
                   className="absolute inset-0 rounded-full"
                   style={{
-                    background: `conic-gradient(#22c55e 0% ${avgScore}%, #1a1a3e ${avgScore}% 100%)`,
+                    background: `conic-gradient(#22c55e 0% ${carePercent}%, #1a1a3e ${carePercent}% 100%)`,
                   }}
                 ></div>
                 <div className="absolute inset-4 rounded-full bg-[#0a0a14] flex flex-col items-center justify-center">
-                  <p className="font-display text-2xl font-bold text-green-400">{avgScore}%</p>
-                  <p className="text-xs text-gray-500">Excellent</p>
+                  <p className="font-display text-2xl font-bold text-green-400">{carePercent}%</p>
+                  <p className="text-xs text-gray-400">Done</p>
                 </div>
               </div>
             </div>
@@ -209,10 +228,10 @@ export function OwnerDashboard() {
             {/* Metrics grid */}
             <div className="grid grid-cols-2 gap-3">
               {[
-                { icon: "🏃", label: "Activity", value: `${88 + Math.floor(Math.random() * 6)}%` },
-                { icon: "😊", label: "Mood", value: `${90 + Math.floor(Math.random() * 7)}%` },
-                { icon: "🥗", label: "Nutrition", value: `${92 + Math.floor(Math.random() * 7)}%` },
-                { icon: "💧", label: "Hydration", value: `${94 + Math.floor(Math.random() * 6)}%` },
+                { icon: "✅", label: "Done", value: care.done },
+                { icon: "⏰", label: "Overdue", value: care.overdue },
+                { icon: "📅", label: "Due in 30 days", value: care.dueSoon },
+                { icon: "📋", label: "Total", value: care.total },
               ].map((metric, idx) => (
                 <div key={idx} className="rounded-lg bg-[#0a0a14] p-3 text-center">
                   <p className="text-lg mb-1">{metric.icon}</p>
@@ -227,31 +246,37 @@ export function OwnerDashboard() {
           <div className="rounded-2xl bg-[#111128] border border-[#1a1a3e] p-5">
             <div className="flex items-center justify-between mb-5">
               <h3 className="font-display text-lg font-bold">Appointments</h3>
-              <Link to="/owner/appointments" className="text-xs text-[#8b5cf6] hover:text-[#7c3aed]">
+              <Link to="/owner/appointments" className="text-xs text-[#a78bfa] hover:text-[#c4b5fd]">
                 View All ›
               </Link>
             </div>
 
             <div className="space-y-3 mb-5">
-              {[
-                { date: "Jul 28", petName: firstPet?.name || "Buddy", service: "General Check-up · 10:30 AM" },
-                { date: "Aug 02", petName: pets[1]?.name || "Max", service: "Dental Cleaning · 11:00 AM" },
-              ].map((apt, idx) => (
-                <div key={idx} className="flex gap-3 rounded-lg bg-[#0a0a14] p-3">
+              {apptLoading && <p className="text-sm text-gray-400">Loading…</p>}
+              {apptError && <p className="text-sm text-gray-400">Appointments could not be loaded. Try refreshing.</p>}
+              {!apptLoading && !apptError && upcoming.length === 0 && (
+                <p className="text-sm text-gray-400">
+                  No upcoming appointments. <Link to="/owner/find-vet" className="text-[#a78bfa] underline underline-offset-2 hover:text-[#c4b5fd]">Find a vet</Link>
+                </p>
+              )}
+              {upcoming.slice(0, 2).map((apt: any) => (
+                <div key={apt.id} className="flex gap-3 rounded-lg bg-[#0a0a14] p-3">
                   <div className="flex-shrink-0">
-                    <p className="font-display font-bold text-gray-400">{apt.date}</p>
+                    <p className="font-display font-bold text-gray-400">{new Date(apt.scheduledAt).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}</p>
                   </div>
                   <div className="flex-1">
-                    <p className="text-sm font-medium text-white">{apt.petName}</p>
-                    <p className="text-xs text-gray-500">{apt.service}</p>
+                    <p className="text-sm font-medium text-white">{apt.pet?.name}</p>
+                    <p className="text-xs text-gray-400">{apt.serviceType} · {new Date(apt.scheduledAt).toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" })}</p>
                   </div>
                 </div>
               ))}
             </div>
 
-            <div className="rounded-lg bg-yellow-500/10 border border-yellow-500/30 p-3">
-              <p className="text-xs font-medium text-yellow-400">💉 Vaccinations Due — 1 due in next 30 days</p>
-            </div>
+            {care.dueSoon > 0 && (
+              <div className="rounded-lg bg-yellow-500/10 border border-yellow-500/30 p-3">
+                <p className="text-xs font-medium text-yellow-400">💉 {care.dueSoon} care item{care.dueSoon > 1 ? "s" : ""} due in the next 30 days</p>
+              </div>
+            )}
           </div>
         </div>
 

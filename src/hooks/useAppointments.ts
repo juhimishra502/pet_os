@@ -1,9 +1,10 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiFetch } from "@/lib/api";
 
-export function useAppointments(params?: { status?: string }) {
+export function useAppointments(params?: { status?: string; upcoming?: boolean }) {
   const searchParams = new URLSearchParams();
   if (params?.status) searchParams.set("status", params.status);
+  if (params?.upcoming) searchParams.set("upcoming", "true");
   const qs = searchParams.toString();
   return useQuery({
     queryKey: ["appointments", params],

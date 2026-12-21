@@ -16,7 +16,7 @@ export async function getEvents(petId: string, userId: string) {
 
   return prisma.petMedicalEvent.findMany({
     where: { petId },
-    include: { veterinarian: true },
+    include: { veterinarian: { select: { id: true, name: true } } },
     orderBy: { dateOccurred: "desc" },
   });
 }

@@ -325,7 +325,7 @@ export function SignupPage() {
 
       <p className="text-center text-sm text-muted-foreground">
         Already have an account?{" "}
-        <Link to="/login" className="font-medium text-primary hover:underline">
+        <Link to="/login" className="font-medium text-primary-bright hover:underline">
           Log in
         </Link>
       </p>

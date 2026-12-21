@@ -186,7 +186,7 @@ export function VetProfileSetup() {
               </h4>
               <p className="text-xs text-muted-foreground">{clinicName}</p>
               <div className="flex items-center gap-1 mt-1">
-                <Star className="h-3 w-3 fill-primary text-primary" />
+                <Star className="h-3 w-3 fill-primary text-primary-bright" />
                 <span className="text-xs text-muted-foreground">
                   (No reviews yet)
                 </span>

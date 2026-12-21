@@ -111,11 +111,11 @@ export function VetClinic() {
       {/* ZIP Code */}
       <div className="flex flex-col gap-2">
         <Label htmlFor="zip" className="font-medium">
-          ZIP Code
+          PIN Code
         </Label>
         <Input
           id="zip"
-          placeholder="94110"
+          placeholder="560001"
           {...form.register("zip")}
           aria-invalid={!!form.formState.errors.zip}
         />

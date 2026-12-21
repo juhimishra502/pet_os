@@ -116,7 +116,15 @@ export async function getHealthTimeline(petId: string, userId: string) {
   };
 }
 
-export async function getHealthRecords(petId: string) {
+export async function getHealthRecords(petId: string, userId: string) {
+  const pet = await prisma.pet.findUnique({ where: { id: petId } });
+  if (!pet) {
+    throw new AppError(404, "Pet not found");
+  }
+  if (pet.ownerId !== userId) {
+    throw new AppError(403, "You do not have access to this pet");
+  }
+
   return prisma.petPreventiveCare.findMany({
     where: { petId },
     include: { template: true },

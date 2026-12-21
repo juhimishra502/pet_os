@@ -31,7 +31,7 @@ export function GigComplete() {
           <div className="rounded-lg border bg-card p-6">
             <p className="text-lg font-semibold text-foreground">{data.firstName}</p>
             <p className="text-sm text-muted-foreground">{(data.services || []).length} service(s) selected</p>
-            <p className="mt-2 text-sm text-muted-foreground">Coverage ZIP: {data.coverageZip}</p>
+            <p className="mt-2 text-sm text-muted-foreground">Coverage PIN: {data.coverageZip}</p>
           </div>
           <Button className="w-full" onClick={handleFinish}>
             Start Getting Jobs

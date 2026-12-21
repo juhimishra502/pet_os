@@ -15,8 +15,7 @@ export async function create(req: Request, res: Response, next: NextFunction) {
 export async function list(req: Request, res: Response, next: NextFunction) {
   try {
     const authReq = req as AuthenticatedRequest;
-    const ownerId = (req.query.ownerId as string) ?? authReq.user.userId;
-    const result = await petService.getPetsByOwner(ownerId);
+    const result = await petService.getPetsByOwner(authReq.user.userId);
     res.status(200).json({ success: true, data: result });
   } catch (error) {
     next(error);
@@ -25,7 +24,8 @@ export async function list(req: Request, res: Response, next: NextFunction) {
 
 export async function getById(req: Request, res: Response, next: NextFunction) {
   try {
-    const result = await petService.getPetById(req.params.id as string);
+    const authReq = req as AuthenticatedRequest;
+    const result = await petService.getPetById(req.params.id as string, authReq.user.userId);
     res.status(200).json({ success: true, data: result });
   } catch (error) {
     next(error);

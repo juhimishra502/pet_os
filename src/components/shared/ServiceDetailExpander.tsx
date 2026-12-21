@@ -137,7 +137,7 @@ function ServiceCard({
           : "border-border bg-card hover:border-primary/50"
       )}
     >
-      {Icon && <Icon className="size-6 text-primary" />}
+      {Icon && <Icon className="size-6 text-primary-bright" />}
       <span className="text-sm font-medium text-center">{service.label}</span>
       {isSelected && (
         <div className="absolute top-2 right-2 size-5 rounded-full bg-primary flex items-center justify-center">

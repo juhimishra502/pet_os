@@ -43,7 +43,7 @@ export const gigAvailabilitySchema = z.object({
   timePreferences: z
     .array(z.enum(["morning", "afternoon", "evening", "flexible"]))
     .min(1, "Select at least one time preference"),
-  coverageZip: z.string().regex(/^\d{5}(-\d{4})?$/, "Invalid ZIP code format"),
+  coverageZip: z.string().regex(/^([1-9]\d{5}|\d{5}(-\d{4})?)$/, "Enter a 6-digit PIN code (or a US ZIP)"),
   coverageRadiusMiles: z.number().int().positive("Coverage radius must be positive"),
 });
 

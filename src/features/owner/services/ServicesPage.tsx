@@ -21,7 +21,7 @@ export function ServicesPage() {
   return (
     <div className="min-h-screen bg-[#0a0a14] text-white p-8">
       <h1 className="font-display text-3xl font-bold mb-2">Services</h1>
-      <p className="text-[#5a6882] mb-8">Everything your pet needs — vets, walkers, groomers, and more</p>
+      <p className="text-[#8391ab] mb-8">Everything your pet needs — vets, walkers, groomers, and more</p>
 
       {/* Service Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
@@ -33,7 +33,7 @@ export function ServicesPage() {
               </div>
               <div className="p-4">
                 <h3 className="font-display font-bold text-base mb-1">{service.title}</h3>
-                <p className="text-xs text-[#5a6882] leading-relaxed mb-3">{service.desc}</p>
+                <p className="text-xs text-[#8391ab] leading-relaxed mb-3">{service.desc}</p>
                 <span className="text-xs font-bold text-[#06d6a0]">{service.cta} →</span>
               </div>
             </div>
@@ -65,7 +65,7 @@ export function ServicesPage() {
             <div className="text-2xl">{item.icon}</div>
             <div>
               <h4 className="font-bold text-sm mb-1">{item.title}</h4>
-              <p className="text-xs text-[#5a6882]">{item.desc}</p>
+              <p className="text-xs text-[#8391ab]">{item.desc}</p>
             </div>
           </div>
         ))}
