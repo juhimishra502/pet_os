@@ -152,15 +152,6 @@ export function LandingPage() {
 
   return (
     <div className="bg-[#06060e] min-h-screen">
-      {/* Purple Top Bar */}
-      <div className="bg-gradient-to-r from-[#8b5cf6] to-[#6d28d9] py-3 px-6 flex flex-wrap items-center justify-between gap-2 text-white text-sm font-semibold">
-        <div>🐾 Free Health Check for New Pets — Limited Time!</div>
-        <div className="flex gap-6 text-sm">
-          <Link to="/about" className="hover:opacity-80">About</Link>
-          <Link to="/contact" className="hover:opacity-80">Contact</Link>
-          <Link to="/blog" className="hover:opacity-80">Blog</Link>
-        </div>
-      </div>
 
       {/* Sticky Navbar */}
       <nav className="sticky top-0 z-50 bg-[#0c0c1a] border-b border-[#1a1a3e] py-4 px-6">
@@ -367,7 +358,7 @@ export function LandingPage() {
       {/* Footer */}
       <footer className="bg-[#0c0c1a] border-t border-[#1a1a3e] py-12 px-6">
         <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-8 mb-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 mb-8">
             {/* Brand */}
             <div>
               <div className="flex items-center gap-2 mb-4">
@@ -381,69 +372,13 @@ export function LandingPage() {
               </p>
             </div>
 
-            {/* Company */}
+            {/* Get started */}
             <div>
-              <h4 className="text-[#eef2ff] font-bold mb-4">Company</h4>
+              <h4 className="text-[#eef2ff] font-bold mb-4">Get started</h4>
               <ul className="space-y-2 text-[#8391ab] text-sm">
-                <li>
-                  <Link to="/about" className="hover:text-white">
-                    About Us
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/careers" className="hover:text-white">
-                    Careers
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/press" className="hover:text-white">
-                    Press
-                  </Link>
-                </li>
-              </ul>
-            </div>
-
-            {/* Support */}
-            <div>
-              <h4 className="text-[#eef2ff] font-bold mb-4">Support</h4>
-              <ul className="space-y-2 text-[#8391ab] text-sm">
-                <li>
-                  <Link to="/help" className="hover:text-white">
-                    Help Center
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/contact" className="hover:text-white">
-                    Contact Us
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/faq" className="hover:text-white">
-                    FAQ
-                  </Link>
-                </li>
-              </ul>
-            </div>
-
-            {/* Resources */}
-            <div>
-              <h4 className="text-[#eef2ff] font-bold mb-4">Resources</h4>
-              <ul className="space-y-2 text-[#8391ab] text-sm">
-                <li>
-                  <Link to="/blog" className="hover:text-white">
-                    Blog
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/guides" className="hover:text-white">
-                    Pet Guides
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/api" className="hover:text-white">
-                    API Docs
-                  </Link>
-                </li>
+                <li><Link to="/onboarding/create-account" className="hover:text-white">Sign up</Link></li>
+                <li><Link to="/login" className="hover:text-white">Log in</Link></li>
+                <li><Link to="/owner/find-vet" className="hover:text-white">Find a vet</Link></li>
               </ul>
             </div>
           </div>
@@ -451,14 +386,7 @@ export function LandingPage() {
           {/* Copyright */}
           <div className="border-t border-[#1a1a3e] pt-8">
             <p className="text-[#8391ab] text-sm text-center">
-              © 2026 Pet OS. All rights reserved.{" "}
-              <Link to="/privacy" className="hover:text-white">
-                Privacy
-              </Link>{" "}
-              •{" "}
-              <Link to="/terms" className="hover:text-white">
-                Terms
-              </Link>
+              © 2026 Pet OS. All rights reserved.
             </p>
           </div>
         </div>
