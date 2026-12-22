@@ -1,0 +1,9 @@
+{
+  "installCommand": "npm ci && npm ci --prefix backend",
+  "buildCommand": "npx vite build && cd backend && npx prisma generate && npx tsc",
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

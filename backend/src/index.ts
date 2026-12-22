@@ -61,8 +61,11 @@ if (config.NODE_ENV === "production") {
 // Error handler (must be last)
 app.use(errorHandler);
 
-app.listen(config.PORT, () => {
-  console.log(`Pet OS API running on port ${config.PORT} [${config.NODE_ENV}]`);
-});
+// On Vercel the app runs as a serverless function (api/index.js), so it must not listen.
+if (!process.env.VERCEL) {
+  app.listen(config.PORT, () => {
+    console.log(`Pet OS API running on port ${config.PORT} [${config.NODE_ENV}]`);
+  });
+}
 
 export default app;
