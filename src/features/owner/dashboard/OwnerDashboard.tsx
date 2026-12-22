@@ -158,9 +158,9 @@ export function OwnerDashboard() {
         <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
           {[
             { icon: "🐾", label: "Total Pets", value: `${pets.length}` },
-            { icon: "💉", label: "Care Items Done", value: `${care.done}/${care.total}` },
-            { icon: "📅", label: "Appointments", value: `${upcoming.length}`, detail: "Upcoming" },
-            { icon: "🔔", label: "Overdue Care", value: `${care.overdue}`, detail: "Past due date" },
+            { icon: "💉", label: "Care Items Done", value: careState === "ok" ? `${care.done}/${care.total}` : "—" },
+            { icon: "📅", label: "Appointments", value: apptLoading || apptError ? "—" : `${upcoming.length}`, detail: "Upcoming" },
+            { icon: "🔔", label: "Overdue Care", value: careState === "ok" ? `${care.overdue}` : "—", detail: "Past due date" },
           ].map((stat, idx) => (
             <div key={idx} className="rounded-2xl bg-[#111128] border border-[#1a1a3e] p-4.5">
               <p className="text-2xl mb-2">{stat.icon}</p>
